@@ -28,8 +28,9 @@ export function ItCases() {
       }
       intro={
         <>
-          Start with a live ticket — make the calls yourself, wrong answers explained, never punished. Then browse
-          representative support cases in Cameron&apos;s diagnostic format.
+          Cameron documents technical problems as structured cases instead of just listing &ldquo;troubleshooting&rdquo;
+          as a skill. I&apos;d rather show you how I work than tell you I know how — so start with a live ticket, make
+          the calls yourself (wrong answers get explained, never punished), then browse the representative case library.
         </>
       }
     >

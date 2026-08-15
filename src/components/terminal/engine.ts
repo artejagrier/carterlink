@@ -43,7 +43,7 @@ export const SUPPORTED = [
   "help", "about", "skills", "status", "ticket", "ipconfig", "ping", "tracert",
   "nslookup", "netstat", "logs", "firewall", "diagnose", "hint", "projects",
   "experience", "contact", "hardware", "pc", "teach", "profile", "story", "whoami",
-  "whereami", "clear", "reset",
+  "whereami", "philosophy", "clear", "reset",
 ];
 
 /** Pure command interpreter. No eval, no shell, no network — a controlled
@@ -356,6 +356,17 @@ export function runCommand(raw: string, state: TermState): CommandResult {
       }
       return { lines: [L("usage: pc status", "muted")] };
     }
+
+    case "philosophy":
+    case "philo":
+      return {
+        lines: [
+          L("cam@remote-node // philosophy", "muted"),
+          L("I don't just want to know that something works.", "royal"),
+          L("I want to understand why — and how to prove it's actually fixed.", "orange"),
+          L("Technology isn't just what I work on. It's how I think.", "muted"),
+        ],
+      };
 
     case "teach":
       return {

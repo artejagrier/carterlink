@@ -83,9 +83,10 @@ export function DigitalLiteracy() {
       }
       intro={
         <>
-          Cameron enjoys helping people feel capable with technology, not intimidated by it. The goal of a good
-          explanation isn&rsquo;t to sound clever &mdash; it&rsquo;s to leave someone able to handle the next problem
-          themselves.
+          The more I&rsquo;ve learned about technology, the more I&rsquo;ve noticed how intimidating it feels when
+          nobody explains what&rsquo;s actually happening. I like helping people feel capable with the tools they use
+          &mdash; a good explanation isn&rsquo;t about sounding clever, it&rsquo;s about leaving someone able to handle
+          the next problem themselves.
         </>
       }
     >

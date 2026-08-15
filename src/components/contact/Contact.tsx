@@ -209,7 +209,8 @@ export function Contact() {
       title="OPEN CONNECTION"
       intro={
         <>
-          Pick a channel and the link goes live. I read every message — whether it&apos;s a broken
+          I&apos;m open to remote technical opportunities, collaborations, freelance work, and conversations about
+          interesting systems. Pick a channel and the link goes live — I read every message, whether it&apos;s a broken
           system, a build, or a technical question.
         </>
       }

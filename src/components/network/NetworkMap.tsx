@@ -576,7 +576,7 @@ function MobileExplorer({
             )}
 
             {/* Cam's troubleshooting view */}
-            <p className="mt-4 font-mono text-[10px] tracking-[0.22em] text-fg-muted">CAM&apos;S TROUBLESHOOTING VIEW</p>
+            <p className="mt-4 font-mono text-[10px] tracking-[0.22em] text-fg-muted">HOW I&apos;D TROUBLESHOOT IT</p>
             <ul className="mt-2 space-y-1.5">
               {term.troubleshoot.map((t) => (
                 <li key={t} className="flex gap-2.5 text-sm leading-snug text-fg-dim">

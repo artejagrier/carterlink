@@ -130,7 +130,7 @@ export function NetTermPanel({ term, onSelect, onClose, troubleshoot, onToggleTr
 
           {/* Cam's troubleshooting view */}
           <div className="mt-5">
-            <Heading>CAM&apos;S TROUBLESHOOTING VIEW</Heading>
+            <Heading>HOW I&apos;D TROUBLESHOOT IT</Heading>
             <ul className="mt-2 space-y-1.5">
               {term.troubleshoot.map((t) => (
                 <li key={t} className="flex gap-2.5 text-sm leading-snug text-fg-dim">

@@ -238,7 +238,7 @@ export function Commissions() {
       index="12"
       label="COMMISSIONS"
       title="CAM COMMAND"
-      intro="Tell Cameron what you need. This opens your own email app with everything filled in — you just review and hit send."
+      intro="Have a technical problem, project, opportunity, or system that needs another set of eyes? Tell me what you need — this opens your own email app with everything filled in, so you just review and hit send."
     >
       <FadeIn>
         <div className="panel panel-glow relative mx-auto w-full max-w-3xl overflow-hidden">
