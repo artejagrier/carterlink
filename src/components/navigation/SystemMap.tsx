@@ -65,7 +65,7 @@ export function SystemMap() {
   return (
     <>
       {/* Persistent floating control + CURRENT NODE indicator */}
-      <div id="system-map-control" className="fixed bottom-5 right-4 z-50 sm:bottom-6 sm:right-6">
+      <div id="system-map-control" className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] z-50 sm:bottom-6 sm:right-6">
         {/* attention ring until the visitor has opened navigation once */}
         {!openedOnce && !reduce && (
           <span aria-hidden className="pointer-events-none absolute -inset-1 rounded-2xl border border-orange/50 pulse-node" />
@@ -80,7 +80,7 @@ export function SystemMap() {
           title={openedOnce ? "System Map" : "Open the site navigation"}
           className="group relative flex items-center gap-3 rounded-xl border border-line-bright bg-panel/90 px-3.5 py-2.5 backdrop-blur transition-colors hover:border-orange hover:shadow-[0_0_28px_rgba(255,90,0,0.28)]"
         >
-          <span className="relative flex h-8 w-8 items-center justify-center">
+          <span className="relative flex h-8 w-8 shrink-0 items-center justify-center">
             <MapGlyph />
           </span>
           <span className="text-left leading-tight">
@@ -104,7 +104,7 @@ export function SystemMap() {
       <AnimatePresence>
         {mapOpen && (
           <motion.div
-            className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+            className="fixed inset-0 z-[60] flex items-center justify-center p-[max(0.75rem,env(safe-area-inset-top))]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -125,16 +125,16 @@ export function SystemMap() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={reduce ? {} : { scale: 0.98, opacity: 0 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="panel panel-glow relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden outline-none"
+              className="panel panel-glow relative flex max-h-[calc(100svh-1.5rem)] w-full min-w-0 max-w-4xl flex-col overflow-hidden outline-none sm:max-h-[92vh] 2xl:max-w-6xl min-[2200px]:max-w-7xl"
             >
-              <div className="flex items-center justify-between border-b border-line px-5 py-3">
+              <div className="flex items-center justify-between gap-2 border-b border-line px-5 py-3 max-sm:flex-wrap">
                 <div className="flex items-center gap-3">
                   <span className="h-2 w-2 rounded-full bg-orange pulse-node" />
                   <span className="font-mono text-xs tracking-[0.24em] text-fg-dim">SYSTEM MAP // NAVIGATION</span>
                 </div>
                 <button
                   onClick={() => setMapOpen(false)}
-                  className="rounded-md px-2 py-1 font-mono text-xs text-fg-muted hover:text-orange-bright"
+                  className="shrink-0 rounded-md px-2 py-1 font-mono text-xs text-fg-muted hover:text-orange-bright"
                   aria-label="Close"
                 >
                   [ ESC ] CLOSE
@@ -211,7 +211,7 @@ export function SystemMap() {
               </div>
 
               {/* Accessible / touch-friendly node list — the real navigation control */}
-              <div className="grid grid-cols-2 gap-1.5 overflow-y-auto border-t border-line p-3 sm:grid-cols-3 lg:grid-cols-4">
+              <div className="grid min-h-0 grid-cols-2 gap-1.5 overflow-y-auto overscroll-contain border-t border-line p-3 sm:grid-cols-3 lg:grid-cols-4">
                 {NAV_NODES.map((n) => {
                   const isActive = n.id === active;
                   return (
@@ -224,7 +224,7 @@ export function SystemMap() {
                       onBlur={() => setHover(null)}
                       aria-current={isActive ? "true" : undefined}
                       className={cn(
-                        "group flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors",
+                        "group flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors",
                         isActive
                           ? "border-orange/60 bg-orange/10"
                           : "border-line bg-panel-2/60 hover:border-royal hover:bg-royal/10",
@@ -233,7 +233,7 @@ export function SystemMap() {
                       <span className={cn("font-mono text-[10px]", isActive ? "text-orange-bright" : "text-fg-muted")}>
                         {n.index}
                       </span>
-                      <span className="font-mono text-[11px] font-medium tracking-wide text-fg">{n.label}</span>
+                      <span className="min-w-0 font-mono text-[11px] font-medium tracking-wide text-fg">{n.label}</span>
                       {isActive && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-orange pulse-node" />}
                     </button>
                   );

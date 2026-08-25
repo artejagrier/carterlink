@@ -305,11 +305,11 @@ function ListGroups({
 /** Honesty caption — must always remain visible. */
 function HonestyNote({ note }: { note: string }) {
   return (
-    <p className="mt-6 flex gap-2 rounded-md border border-warn/30 bg-warn/[0.06] px-4 py-3 text-sm italic leading-relaxed text-fg-dim">
+    <p className="mt-6 flex gap-2 rounded-md border border-warn/30 bg-warn/[0.06] px-4 py-3 text-sm italic leading-relaxed text-fg-dim max-sm:w-full max-sm:max-w-full max-sm:min-w-0 max-sm:[overflow-wrap:anywhere]">
       <span aria-hidden className="not-italic font-mono text-warn">
         {"⚠ //"}
       </span>
-      <span>{note}</span>
+      <span className="max-sm:min-w-0">{note}</span>
     </p>
   );
 }
@@ -377,14 +377,14 @@ function ChapterBlock({
       </h3>
 
       {chapter.lead && (
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-royal-bright/90 sm:text-lg">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-royal-bright/90 max-sm:w-full max-sm:max-w-full max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:text-lg">
           {chapter.lead}
         </p>
       )}
 
-      <div className="mt-5 max-w-2xl space-y-4">
+      <div className="mt-5 max-w-2xl space-y-4 max-sm:w-full max-sm:max-w-full max-sm:min-w-0 max-sm:[overflow-wrap:anywhere]">
         {chapter.body.map((para, i) => (
-          <p key={i} className="text-sm leading-relaxed text-fg-dim sm:text-base">
+          <p key={i} className="text-sm leading-relaxed text-fg-dim max-sm:max-w-full max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:text-base">
             {para}
           </p>
         ))}
@@ -543,7 +543,7 @@ function ClosingBeat() {
           </motion.span>
         </div>
 
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-fg-dim sm:text-lg">
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-fg-dim max-sm:w-full max-sm:max-w-full max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:text-lg">
           {CAM_NARRATIVE}
         </p>
 
@@ -568,9 +568,9 @@ function ClosingBeat() {
 
 function QuickRead() {
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:items-start lg:gap-14">
+    <div className="grid gap-10 max-sm:min-w-0 max-sm:grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,20rem)_1fr] lg:items-start lg:gap-14">
       <PortraitCluster />
-      <div>
+      <div className="max-sm:min-w-0">
         <div className="font-mono text-[10px] tracking-[0.24em] text-fg-muted">
           RECRUITER SUMMARY
         </div>
@@ -580,7 +580,7 @@ function QuickRead() {
         <p className="mt-1 font-mono text-[11px] tracking-[0.16em] text-orange-bright">
           IT SUPPORT // CYBERSECURITY // BACKEND · ATLANTA / REMOTE
         </p>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-fg-dim sm:text-lg">
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-fg-dim max-sm:w-full max-sm:max-w-full max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:text-lg">
           {QUICK_READ}
         </p>
       </div>
@@ -633,15 +633,15 @@ function DeepDive() {
   );
 
   return (
-    <div>
+    <div className="max-sm:w-full max-sm:max-w-full max-sm:min-w-0">
       {/* Portrait / identity opening (chapter 01 area) */}
-      <FadeIn className="mb-14 grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:items-center lg:gap-14">
+      <FadeIn className="mb-14 grid gap-10 max-sm:min-w-0 max-sm:grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,20rem)_1fr] lg:items-center lg:gap-14">
         <PortraitCluster />
-        <div>
+        <div className="max-sm:min-w-0">
           <div className="font-mono text-[10px] tracking-[0.24em] text-fg-muted">
             CAM // PROFILE — DEEP DIVE
           </div>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-fg-dim sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-fg-dim max-sm:w-full max-sm:max-w-full max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:text-lg">
             Nine chapters on how Cameron thinks, what he has actually built, and
             where he is headed — labs marked as labs, training marked as training,
             proposals marked as proposals.
@@ -652,11 +652,11 @@ function DeepDive() {
         </div>
       </FadeIn>
 
-      <div className="grid gap-10 lg:grid-cols-[13rem_1fr] lg:gap-14">
-        <div className="lg:col-start-1">
+      <div className="grid gap-10 max-sm:w-full max-sm:max-w-full max-sm:min-w-0 max-sm:grid-cols-[minmax(0,1fr)] lg:grid-cols-[13rem_1fr] lg:gap-14">
+        <div className="max-sm:min-w-0 lg:col-start-1">
           <ChapterNav activeId={activeId} onJump={handleJump} />
         </div>
-        <div className="lg:col-start-2">
+        <div className="max-sm:w-full max-sm:max-w-full max-sm:min-w-0 lg:col-start-2">
           {CHAPTERS.map((c) => (
             <ChapterBlock key={c.id} chapter={c} registerRef={registerRef} />
           ))}
@@ -711,6 +711,7 @@ export function AboutDeepDive() {
           animate={reduce ? undefined : { opacity: 1, y: 0 }}
           exit={reduce ? undefined : { opacity: 0, y: -8 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="max-sm:w-full max-sm:max-w-full max-sm:min-w-0"
         >
           {mode === "quick" ? <QuickRead /> : <DeepDive />}
         </motion.div>

@@ -185,7 +185,7 @@ export function Terminal() {
         {/* terminal window */}
         <div
           className={cn(
-            "panel relative flex h-[420px] flex-col overflow-hidden transition-shadow",
+            "panel relative flex h-[420px] min-w-0 flex-col overflow-hidden transition-shadow",
             focused && "shadow-[0_0_0_1px_var(--royal),0_0_36px_rgba(19,93,255,0.25)]",
           )}
         >
@@ -204,7 +204,7 @@ export function Terminal() {
 
           <div
             ref={scrollRef}
-            className="mono flex-1 space-y-0.5 overflow-y-auto px-3 py-3 text-[12.5px] leading-relaxed"
+            className="mono min-w-0 flex-1 touch-pan-y space-y-0.5 overflow-y-auto overscroll-contain px-3 py-3 text-[12.5px] leading-relaxed"
             aria-live="polite"
           >
             {entries.map((e, i) => (
@@ -214,7 +214,7 @@ export function Terminal() {
             ))}
           </div>
 
-          <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-line px-3 py-2.5">
+          <form onSubmit={onSubmit} className="flex min-w-0 items-center gap-2 border-t border-line px-3 py-2.5">
             <span className="mono shrink-0 text-[12.5px] text-ok">{PROMPT}</span>
             <input
               ref={inputRef}

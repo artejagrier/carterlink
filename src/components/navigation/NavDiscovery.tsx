@@ -84,7 +84,7 @@ export function NavDiscovery() {
   return (
     <>
       {/* Slim faux-navbar teaser (NOT a <nav> — it holds no links; it's guidance). */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center pt-2.5 sm:pt-3">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center pt-[calc(0.625rem+env(safe-area-inset-top))] sm:pt-3">
         <AnimatePresence mode="wait">
           <motion.button
             key={teaserText}
@@ -105,11 +105,11 @@ export function NavDiscovery() {
       </div>
 
       {/* mobile teaser: points down toward the floating control */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center pt-2 sm:hidden">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center pt-[calc(0.5rem+env(safe-area-inset-top))] sm:hidden">
         <button
           type="button"
           onClick={() => setMapOpen(true)}
-          className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-line-bright bg-bg/70 px-2.5 py-1 font-mono text-[9px] tracking-[0.14em] text-fg-dim backdrop-blur"
+          className="pointer-events-auto flex max-w-[calc(100%_-_7rem)] items-center gap-1.5 rounded-full border border-line-bright bg-bg/70 px-2.5 py-1 font-mono text-[9px] tracking-[0.14em] text-fg-dim backdrop-blur"
           aria-label="Site navigation is the System Map — open it"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-orange pulse-node" aria-hidden />

@@ -71,6 +71,14 @@
 
 * {
   border-color: var(--line);
+  box-sizing: border-box;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
 }
 
 html {
@@ -89,13 +97,30 @@ body {
   color: var(--fg);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   /* ambient technical grid + radial glows */
   background-image:
     radial-gradient(circle at 12% -10%, rgba(19, 93, 255, 0.14), transparent 45%),
     radial-gradient(circle at 92% 8%, rgba(255, 90, 0, 0.08), transparent 42%),
     linear-gradient(to bottom, var(--bg), var(--bg-2));
   background-attachment: fixed;
+}
+
+main,
+section,
+main > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
 }
 
 /* Ambient technical dot-grid overlay */

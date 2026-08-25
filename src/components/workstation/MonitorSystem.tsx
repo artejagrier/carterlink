@@ -128,7 +128,7 @@ export function MonitorSystem() {
   return (
     <div className="flex w-full flex-col items-center gap-4">
       {/* ---- Dual monitors ---- */}
-      <div className="grid w-full max-w-[440px] grid-cols-2 gap-3" aria-hidden>
+      <div className="grid w-full max-w-[440px] grid-cols-2 gap-3 2xl:max-w-[520px] min-[2200px]:max-w-[600px]" aria-hidden>
         {/* Primary monitor (cycling) */}
         <div className="panel panel-glow relative aspect-[4/3] overflow-hidden p-1.5">
           <div className="absolute right-1.5 top-1 z-10 mono text-[6px] text-fg-muted">DISPLAY-A</div>
@@ -152,7 +152,7 @@ export function MonitorSystem() {
       </div>
 
       {/* Monitor stands + desk edge */}
-      <div className="relative -mt-2 flex w-full max-w-[440px] flex-col items-center" aria-hidden>
+      <div className="relative -mt-2 flex w-full max-w-[440px] flex-col items-center 2xl:max-w-[520px] min-[2200px]:max-w-[600px]" aria-hidden>
         <div className="h-4 w-16 bg-gradient-to-b from-line-bright to-line" />
         <div className="h-1.5 w-40 rounded-full bg-line-bright" />
       </div>
@@ -178,7 +178,7 @@ export function MonitorSystem() {
       </p>
 
       {/* ---- Peripherals: mechanical LED keyboard + mouse + headset ---- */}
-      <div className="flex w-full max-w-[440px] items-end justify-center gap-4" aria-hidden>
+      <div className="flex w-full max-w-[440px] items-end justify-center gap-4 2xl:max-w-[520px] min-[2200px]:max-w-[600px]" aria-hidden>
         {/* Headset */}
         <svg viewBox="0 0 40 44" className="h-12 w-11 shrink-0">
           <path d="M8 24 V18 a12 12 0 0 1 24 0 V24" fill="none" stroke="var(--line-bright)" strokeWidth="2" />

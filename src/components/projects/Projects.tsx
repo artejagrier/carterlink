@@ -73,7 +73,7 @@ export function Projects() {
         </div>
 
         {/* Controls */}
-        <div className="mt-8 flex items-center justify-between gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex gap-3">
             <Button
               variant="outline"

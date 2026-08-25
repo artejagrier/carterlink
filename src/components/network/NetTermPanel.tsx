@@ -63,7 +63,7 @@ export function NetTermPanel({ term, onSelect, onClose, troubleshoot, onToggleTr
         initial={reduce ? {} : { opacity: 0, x: 24, scale: 0.98 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-        className="panel panel-glow pointer-events-auto relative flex max-h-full w-full max-w-md flex-col overflow-hidden outline-none"
+        className="panel panel-glow pointer-events-auto relative flex max-h-full w-full min-w-0 max-w-md flex-col overflow-hidden outline-none"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
@@ -86,7 +86,7 @@ export function NetTermPanel({ term, onSelect, onClose, troubleshoot, onToggleTr
         </div>
 
         {/* Body (scrolls) */}
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="min-w-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-5 py-4">
           <Field heading="WHAT IS IT?" body={term.what} />
           <Field heading="WHAT DOES IT DO?" body={term.does} />
           <Field heading="HOW IT WORKS" body={term.how} />

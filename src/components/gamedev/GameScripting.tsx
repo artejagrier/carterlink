@@ -67,7 +67,7 @@ export function GameScripting() {
 
   return (
     <section id="gamedev-flow" aria-label="Game development and scripting" className="relative w-full py-24 sm:py-28">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 2xl:max-w-[112rem] min-[2200px]:max-w-[132rem]">
         <div className="flex items-center gap-4">
           <span className="kicker text-orange-bright">CREATIVE // GAME DEV + SCRIPTING</span>
           <span className="hairline flex-1" />
@@ -104,7 +104,7 @@ export function GameScripting() {
           </div>
 
           {/* state-machine graph */}
-          <div className="panel relative mx-auto w-full max-w-md p-4">
+          <div className="panel relative mx-auto w-full max-w-md p-4 2xl:max-w-[520px] min-[2200px]:max-w-[600px]">
             <div className="mb-2 flex items-center justify-between">
               <span className="font-mono text-[10px] tracking-widest text-fg-muted">game_loop.script</span>
               <span className={cn("font-mono text-[10px]", running ? "text-orange-bright" : "text-fg-muted")}>

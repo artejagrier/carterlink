@@ -70,12 +70,12 @@ function CaseCard({ c }: { c: ItCase }) {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-royal/5"
+        className="flex min-h-11 w-full min-w-0 flex-wrap items-center gap-3 px-4 py-3 text-left hover:bg-royal/5 sm:flex-nowrap"
         data-cursor="VIEW"
       >
         <span className="font-mono text-[11px] text-fg-muted">{c.code}</span>
-        <span className="font-display text-sm font-semibold text-fg">{c.title}</span>
-        <span className={cn("ml-auto rounded px-2 py-0.5 font-mono text-[9px]", priorityTone[c.priority])}>
+        <span className="min-w-0 flex-1 font-display text-sm font-semibold text-fg">{c.title}</span>
+        <span className={cn("rounded px-2 py-0.5 font-mono text-[9px]", priorityTone[c.priority])}>
           {c.priority}
         </span>
         <span className={cn("font-mono text-xs text-fg-muted transition-transform", open && "rotate-90")}>›</span>
@@ -93,7 +93,7 @@ function CaseCard({ c }: { c: ItCase }) {
               {CASE_STAGES.map((label, i) => {
                 const val = c[stageKey[i]];
                 return (
-                  <div key={label} className="grid grid-cols-[110px_1fr] gap-3">
+                  <div key={label} className="grid grid-cols-1 gap-1 min-[390px]:grid-cols-[110px_1fr] min-[390px]:gap-3">
                     <span className="font-mono text-[9px] leading-5 tracking-wider text-orange-bright">{label}</span>
                     {Array.isArray(val) ? (
                       <ul className="space-y-0.5">

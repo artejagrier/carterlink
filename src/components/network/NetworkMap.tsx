@@ -216,7 +216,7 @@ export function NetworkMap() {
 
       {/* ============ DESKTOP CONSTELLATION (lg+) ============ */}
       <div className="relative hidden lg:block">
-        <div className="relative mx-auto aspect-square w-full max-w-3xl grid-bg rounded-2xl border border-line bg-panel/30">
+        <div className="relative mx-auto aspect-square w-full max-w-3xl grid-bg rounded-2xl border border-line bg-panel/30 2xl:max-w-[56rem] min-[2200px]:max-w-[64rem]">
           {/* SVG relationship layer (decorative) */}
           <svg
             viewBox="0 0 100 100"

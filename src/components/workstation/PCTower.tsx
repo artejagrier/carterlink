@@ -71,7 +71,7 @@ export function PCTower({ activeId, onSelect, exploded }: PCTowerProps) {
   return (
     <svg
       viewBox="0 0 300 420"
-      className="h-auto w-full max-w-[340px]"
+      className="h-auto w-full max-w-[340px] 2xl:max-w-[400px] min-[2200px]:max-w-[440px]"
       role="group"
       aria-label="Interactive desktop tower diagram"
     >

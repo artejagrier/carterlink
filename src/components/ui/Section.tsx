@@ -28,7 +28,7 @@ export function Section({ id, index, label, title, intro, children, className, f
         className,
       )}
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full min-w-0 max-w-7xl px-5 sm:px-8 lg:px-12 2xl:max-w-[112rem] min-[2200px]:max-w-[132rem]">
         {!full && (
           <header className="mb-12 lg:mb-16">
             <div className="flex items-center gap-4">

@@ -27,7 +27,7 @@ export function StatusBar() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-40">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-[max(0.75rem,env(safe-area-inset-left))] py-[calc(0.75rem+env(safe-area-inset-top))] sm:px-8 sm:py-3 lg:px-12 2xl:max-w-[112rem] min-[2200px]:max-w-[132rem]">
         <button
           onClick={() => navigate("home")}
           className="pointer-events-auto group flex items-center gap-2.5 rounded-lg bg-bg/40 px-2 py-1 backdrop-blur-sm"

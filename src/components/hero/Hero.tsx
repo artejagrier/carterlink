@@ -39,9 +39,9 @@ export function Hero() {
       className="relative flex min-h-[100svh] w-full items-center overflow-hidden pt-24 pb-16"
     >
       <div className="absolute inset-0 grid-bg opacity-60" aria-hidden />
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:px-12">
+      <div className="mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:px-12 2xl:max-w-[112rem] min-[2200px]:max-w-[132rem]">
         {/* LEFT — identity + command */}
-        <div className="relative z-10">
+        <div className="relative z-10 min-w-0">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -106,27 +106,27 @@ export function Hero() {
         </div>
 
         {/* RIGHT — connectivity globe + status */}
-        <div className="relative z-10">
-          <div className="relative mx-auto aspect-square w-full max-w-[440px]">
+        <div className="relative z-10 min-w-0">
+          <div className="relative mx-auto aspect-square w-full max-w-[440px] 2xl:max-w-[520px] min-[2200px]:max-w-[600px]">
             <div className="absolute inset-0">{useGlobe ? <GlobeCanvas lowPerf={touch} /> : <GlobeFallback />}</div>
             {/* labels */}
             <div className="pointer-events-none absolute left-2 top-2 font-mono text-[10px] leading-relaxed text-fg-muted">
               <div className="text-orange-bright">REMOTE NODE // ATLANTA</div>
               <div>CONNECTED GLOBALLY</div>
             </div>
-            <div className="pointer-events-none absolute bottom-2 left-2 font-mono text-[10px] leading-relaxed text-fg-muted">
+            <div className="pointer-events-none absolute bottom-2 left-2 max-w-[58%] font-mono text-[10px] leading-relaxed text-fg-muted">
               <div className="text-royal-bright">DIGITAL REACH</div>
               <div>USA • KENYA • THAILAND • DUBAI</div>
             </div>
-            <div className="pointer-events-none absolute bottom-2 right-2 text-right font-mono text-[10px] text-fg-muted">
+            <div className="pointer-events-none absolute bottom-2 right-2 max-w-[40%] text-right font-mono text-[10px] text-fg-muted">
               <div className="text-ok">● {reduce ? "SIGNAL MAP" : "LIVE"}</div>
               <div>GLOBAL DIGITAL NETWORK</div>
             </div>
           </div>
 
           {/* CAM_SYSTEM // STATUS */}
-          <div className="panel mx-auto mt-4 max-w-[440px] overflow-hidden">
-            <div className="flex items-center justify-between border-b border-line px-4 py-2">
+          <div className="panel mx-auto mt-4 w-full max-w-[440px] overflow-hidden 2xl:max-w-[520px] min-[2200px]:max-w-[600px]">
+            <div className="flex flex-wrap items-center justify-between gap-1 border-b border-line px-4 py-2">
               <span className="font-mono text-[10px] tracking-[0.22em] text-fg-dim">CAM_SYSTEM // STATUS</span>
               <span className="font-mono text-[10px] text-ok">ALL SYSTEMS NOMINAL</span>
             </div>
