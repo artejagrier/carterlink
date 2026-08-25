@@ -25,9 +25,7 @@ export function Portrait({ className }: { className?: string }) {
       <div className="relative h-full w-full overflow-hidden rounded-lg border border-royal/50 bg-panel-2 shadow-[0_0_40px_rgba(19,93,255,0.18)]">
         {!failed ? (
           <Image
-            // Same filename, new asset — version query busts any cached copy
-            // (browser + Next.js image optimizer) so the new photo is served.
-            src="/cameron-carter-portfolio.jpg?v=2"
+            src="/cameron-carter-portfolio.jpg"
             alt="Cameron Carter"
             fill
             sizes="(max-width: 768px) 80vw, 384px"
